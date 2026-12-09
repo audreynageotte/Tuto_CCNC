@@ -3,6 +3,7 @@ Repository for the Tutorial "Leveraging Graph Neural Networks for Root Cause Ana
 
 ## Environment
 
+This is designed in Python.
 This repo is designed to be used with Pytorch_geometric and networkx.
 You will find an env.yml file to import the environment used for this code.
 
@@ -16,4 +17,6 @@ The full original file is contained in solution for future reference and debuggi
 ## Exercices
 
 3 exercices :
-- Introduction to 
+- Introduction to graphs
+- GNNs in general examples
+- A GNN example for RCA
