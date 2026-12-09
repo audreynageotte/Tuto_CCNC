@@ -8,8 +8,12 @@ You will find an env.yml file to import the environment used for this code.
 
 ## Operation
 
-Each numbered folder 
+Each numbered folder is an exercice.
+Each exercice is in a fill in the blanks format.
+
+The full original file is contained in solution for future reference and debugging.
 
 ## Exercices
 
-3 exercices
+3 exercices :
+- Introduction to 
