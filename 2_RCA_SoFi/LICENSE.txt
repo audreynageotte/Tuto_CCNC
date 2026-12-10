@@ -1,0 +1,7 @@
+# SOFI Dataset — License & Attribution Notice
+
+This hands-on tutorial material references the **SOFI** (*Symptom-Fault relationship for IP-Network*) dataset.
+
+- **Original Dataset & Paper:** Vargas Arcila et al., *"SOFI dataset: Symptom-Fault relationship for IP-Network"*, *Computer Networks* (2022), and the corresponding Mendeley Data repository (`tc6ysmh5j8`).
+- **License:** Distributed under **Creative Commons Attribution 4.0 International (CC BY 4.0)** on Mendeley Data (please verify the exact terms on the official dataset record before redistribution).
+- **Tutorial Note:** This file is provided as an attribution reminder for participants. Please cite the original authors and dataset DOI when using or redistributing the data, and consult the official CC BY 4.0 legal deed for full terms.
