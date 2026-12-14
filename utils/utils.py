@@ -278,36 +278,36 @@ def check_network(G: nx.Graph) -> bool:
     extra_nodes = set(G.nodes) - set(T.nodes)
     if missing_nodes:
         ok = False
-        print(f"❌ Missing nodes : {sorted(missing_nodes)}")
+        print(f"✖ Missing nodes : {sorted(missing_nodes)}")
     if extra_nodes:
         ok = False
-        print(f"❌ Unexpected nodes : {sorted(extra_nodes, key=str)}")
+        print(f"✖ Unexpected nodes : {sorted(extra_nodes, key=str)}")
 
     for n in set(T.nodes) & set(G.nodes):
         expected = type(T.nodes[n]["device"])
         got = G.nodes[n].get("device")
         if not isinstance(got, expected):
             ok = False
-            print(f"❌ Node {n} should hold a {expected.__name__} object "
+            print(f"✖ Node {n} should hold a {expected.__name__} object "
                   f"in attribute 'device' (got {got!r})")
 
     missing_edges = _as_undirected_edges(T.edges) - _as_undirected_edges(G.edges)
     extra_edges = _as_undirected_edges(G.edges) - _as_undirected_edges(T.edges)
     if missing_edges:
         ok = False
-        print(f"❌ Missing links : {sorted(tuple(sorted(e)) for e in missing_edges)}")
+        print(f"✖ Missing links : {sorted(tuple(sorted(e)) for e in missing_edges)}")
     if extra_edges:
         ok = False
-        print(f"❌ Unexpected links : {sorted(tuple(sorted(e, key=str)) for e in extra_edges)}")
+        print(f"✖ Unexpected links : {sorted(tuple(sorted(e, key=str)) for e in extra_edges)}")
 
     for u, v, d in T.edges(data=True):
         if G.has_edge(u, v) and G.edges[u, v].get("latency") != d["latency"]:
             ok = False
-            print(f"❌ Wrong latency on {u}-{v}: expected {d['latency']} ms, "
+            print(f"✖ Wrong latency on {u}-{v}: expected {d['latency']} ms, "
                   f"got {G.edges[u, v].get('latency')}")
 
     if ok:
-        print("✅ Well done! Your network matches the target.")
+        print("✓ Well done! Your network matches the target.")
     return ok
 
 
@@ -449,7 +449,7 @@ def check_answer(question: str, answer: Any) -> bool:
         answer = answer.strip().lower() in {"yes", "y", "true"}
     correct = _normalize(answer) == _normalize(expected)
     if correct:
-        print(f"✅ Exactly! {explain(answer)}")
+        print(f"✓ Exactly! {explain(answer)}")
     else:
-        print(f"❌ Not quite. Hint: {hint}")
+        print(f"✖ Not quite. Hint: {hint}")
     return correct
