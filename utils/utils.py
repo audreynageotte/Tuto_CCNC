@@ -120,8 +120,11 @@ def _target_devices() -> list[Device]:
     ]
 
 
-def get_target_network() -> nx.Graph:
+def get_target_network(with_links: bool = True) -> nx.Graph:
     """Build the reference graph (the solution of the exercise).
+
+    Params:
+        with_links: If False, only the nodes are added to the graph (no edges).
 
     Returns:
         Undirected graph whose nodes are device names holding a ``device``
@@ -130,8 +133,11 @@ def get_target_network() -> nx.Graph:
     G = nx.Graph()
     for dev in _target_devices():
         G.add_node(dev.name, device=dev)
-    for a, b, lat in _TARGET_LINKS:
-        G.add_edge(a, b, latency=lat)
+
+    if with_links:
+        for a, b, lat in _TARGET_LINKS:
+            G.add_edge(a, b, latency=lat)
+
     return G
 
 
