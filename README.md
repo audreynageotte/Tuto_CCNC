@@ -4,8 +4,25 @@ Repository for the Tutorial "Leveraging Graph Neural Networks for Root Cause Ana
 ## Environment
 
 This is designed in Python.
-This repo is designed to be used with Pytorch_geometric and networkx.
-You will find an env.yml file to import the environment used for this code.
+This repo is designed to be used with : 
+- Pytorch_geometric
+- networkx
+- matplotlib
+- pandas
+- seaborn
+- scipy
+- ipykernel
+- pytorch
+- 
+
+In the requirements.txt file to import the environment used for this code.
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
 
 ## Operation
 
